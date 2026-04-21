@@ -1,0 +1,434 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Jost:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=DM+Serif+Display:ital@0;1&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --pink:        #A0714F;
+    --pink-light:  #C49A6C;
+    --pink-dark:   #6D4C2E;
+    --pink-pale:   #F7EEE4;
+    --pink-border: #D4B896;
+    --pink-bg:     #FBF6EF;
+    --pink-blush:  #FEFCF8;
+
+    --gold:        #A0714F;
+    --gold-light:  #C49A6C;
+    --gold-dark:   #6D4C2E;
+    --gold-bg:     #FBF6EF;
+    --gold-border: #D4B896;
+
+    --ink:    #2C1F14;
+    --ink-80: rgba(44,31,20,.8);
+    --ink-60: rgba(44,31,20,.6);
+    --ink-40: rgba(44,31,20,.4);
+    --ink-20: rgba(44,31,20,.2);
+    --ink-10: rgba(44,31,20,.1);
+    --ink-5:  rgba(44,31,20,.05);
+
+    --festive-deep:    #6D4C2E;
+    --festive-gold:    #A0714F;
+    --festive-saffron: #C49A6C;
+  }
+
+  * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Jost', sans-serif;
+    background: #FBF6EF;
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  input, button, textarea, select { font-family: inherit; }
+  img { display: block; max-width: 100%; }
+}
+
+@layer components {
+  .serif { font-family: 'Cormorant Garamond', serif; }
+  .serif-display { font-family: 'DM Serif Display', serif; }
+  .playfair { font-family: 'Playfair Display', serif; }
+
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 border-none cursor-pointer font-semibold transition-all duration-200;
+    background: var(--pink);
+    color: #FEF9F4;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+  }
+  .btn-gold:hover { background: var(--pink-dark); }
+  .btn-gold:active { opacity: .85; }
+
+  .btn-pink {
+    @apply inline-flex items-center justify-center gap-2 border-none cursor-pointer font-semibold transition-all duration-200;
+    background: var(--pink);
+    color: #FEF9F4;
+    font-family: 'Jost', sans-serif;
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+  }
+  .btn-pink:hover { background: var(--pink-dark); }
+
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 border-none cursor-pointer font-semibold transition-all duration-200;
+    background: var(--ink);
+    color: #fff;
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 2px;
+  }
+  .btn-dark:hover { background: rgba(28,28,30,.85); }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 cursor-pointer font-semibold transition-all duration-200;
+    background: transparent;
+    color: var(--ink);
+    border: 1.5px solid var(--ink-20);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border-radius: 2px;
+  }
+  .btn-outline:hover { border-color: var(--ink); }
+
+  .btn-outline-gold {
+    @apply inline-flex items-center justify-center gap-2 cursor-pointer font-semibold transition-all duration-200;
+    background: transparent;
+    color: var(--pink);
+    border: 1.5px solid var(--pink);
+    font-family: 'Jost', sans-serif;
+    font-size: 12px;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    padding: 13px 28px;
+    border-radius: 2px;
+  }
+  .btn-outline-gold:hover { background: var(--pink); color: #fff; }
+
+  .input-field {
+    @apply w-full outline-none transition-all duration-200;
+    background: #fff;
+    border: 1.5px solid var(--ink-10);
+    border-radius: 2px;
+    padding: 13px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px;
+    color: var(--ink);
+  }
+  .input-field::placeholder { color: var(--ink-40); }
+  .input-field:focus {
+    border-color: var(--pink);
+    box-shadow: 0 0 0 3px rgba(160,113,79,.12);
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', 'Cormorant Garamond', serif;
+    font-size: clamp(26px, 3.2vw, 40px);
+    font-weight: 500;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .section-subtitle {
+    font-size: 11px;
+    letter-spacing: .12em;
+    color: var(--ink-60);
+    font-weight: 400;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .badge-new {
+    background: var(--pink);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+  .badge-off {
+    background: var(--ink);
+    color: #fff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+  .badge-festive {
+    background: var(--pink-dark);
+    color: #E8CBA8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 1px;
+  }
+
+  .toast {
+    position: fixed;
+    bottom: 88px;
+    left: 50%;
+    transform: translateX(-50%) translateY(0);
+    background: var(--gold-dark);
+    color: #FBF6EF;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 12px 24px;
+    border-radius: 2px;
+    z-index: 9999;
+    pointer-events: none;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity .25s, transform .25s;
+    letter-spacing: .04em;
+    font-family: 'Jost', sans-serif;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(-4px); }
+}
+
+/* ── SILVER THEME ─────────────────────────────────────────────────────── */
+[data-theme="silver"] {
+  --pink:        #546E7A;
+  --pink-light:  #78909C;
+  --pink-dark:   #37474F;
+  --pink-pale:   #CFD8DC;
+  --pink-border: #B0BEC5;
+  --pink-bg:     #F5F7F8;
+  --pink-blush:  #ECEFF1;
+
+  --gold:        #546E7A;
+  --gold-light:  #78909C;
+  --gold-dark:   #37474F;
+  --gold-bg:     #F5F7F8;
+  --gold-border: #B0BEC5;
+
+  --festive-deep:    #37474F;
+  --festive-gold:    #546E7A;
+  --festive-saffron: #78909C;
+}
+
+[data-theme="silver"] body {
+  background: #F5F7F8;
+}
+
+[data-theme="silver"] .skeleton {
+  background: linear-gradient(90deg, #ECEFF1 25%, #CFD8DC 50%, #ECEFF1 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+[data-theme="silver"] ::-webkit-scrollbar-thumb {
+  background: rgba(84,110,122,.25);
+}
+
+[data-theme="silver"] .btn-pink,
+[data-theme="silver"] .btn-gold {
+  background: #546E7A;
+}
+[data-theme="silver"] .btn-pink:hover,
+[data-theme="silver"] .btn-gold:hover {
+  background: #37474F;
+}
+
+[data-theme="silver"] .input-field:focus {
+  border-color: #546E7A;
+  box-shadow: 0 0 0 3px rgba(84,110,122,.1);
+}
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(160,113,79,.25); border-radius: 4px; }
+
+/* Hide scrollbar for horizontal scroll containers */
+.scroll-x-hidden::-webkit-scrollbar { display: none; }
+.scroll-x-hidden { -ms-overflow-style: none; scrollbar-width: none; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes shimmer { from { background-position: -200% 0; } to { background-position: 200% 0; } }
+@keyframes countdown-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+
+.spinner { animation: spin .8s linear infinite; }
+.animate-fade-up { animation: fadeUp .4s cubic-bezier(.25,.1,.25,1) forwards; }
+.animate-fade-in { animation: fadeIn .3s ease forwards; }
+
+.skeleton {
+  background: linear-gradient(90deg, #F7EEE4 25%, #EDD9C4 50%, #F7EEE4 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+}
+
+/* ── HERO BANNER ──────────────────────────────────────────────────────── */
+.hero-slider {
+  /* Full-bleed: never constrain width or add centering margin */
+  position: relative !important;
+  overflow: hidden !important;
+  display: block !important;
+  width: 100% !important;
+  /* Single source-of-truth height — do NOT set height here;
+     the inline style on the <section> owns it so both mobile & desktop
+     can use their own clamp without a CSS !important war */
+}
+
+/* Images inside the hero must fill the box without any cap */
+.hero-slider img {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;   /* override global img { max-width:100% } */
+  object-fit: cover !important;
+  object-position: center !important;
+  display: block !important;
+}
+
+/* Slide wrapper divs fill the entire container */
+.hero-slider > div[aria-hidden],
+.hero-slider > div:not([aria-hidden]):not(.hero-overlay):not(.hero-content) {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Overlay gradient layer */
+.hero-overlay {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  pointer-events: none !important;
+}
+
+/* Text content layer — centred, never overflows */
+.hero-content {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 3 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  padding: 0 5% !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+/* No gap between hero and the next section */
+.hero-slider + * { margin-top: 0 !important; }
+
+@media (max-width: 768px) {
+  .home-two-col { grid-template-columns: 1fr !important; }
+  .home-cats { display: none !important; }
+  .home-trust { grid-template-columns: 1fr !important; }
+  .promo-banners { grid-template-columns: 1fr !important; }
+  
+  /* Keep product grids as 2 columns on mobile */
+  .grid-2-col-mobile {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    align-items: start !important;
+  }
+  /* Wishlist / BondShop auto-fill grids → force 2 col on mobile */
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 10px !important;
+    align-items: start !important;
+  }
+
+  /* 1. SHORTEN BANNER HEIGHT */
+  .hero-slider, 
+  .hero-slider .hero-overlay,
+  .hero-slider > div {
+    height: 250px !important;
+  }
+
+  /* 2. ADD WHITE FADE ON THE RIGHT */
+  .hero-slider .hero-overlay {
+    background-image: linear-gradient(
+      to left, 
+      rgba(251, 246, 239, 0.92) 0%, 
+      rgba(251, 246, 239, 0.52) 60%, 
+      rgba(251, 246, 239, 0) 100%
+    ) !important;
+    background-color: transparent !important;
+    width: 100% !important;
+    pointer-events: none !important;
+  }
+
+  /* 3. BRING TEXT TO EXTREME RIGHT & CENTER VERTICALLY */
+  .hero-slider .hero-content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-end !important;
+    text-align: right !important;
+    left: auto !important;
+    right: 0 !important;
+    width: auto !important;
+    max-width: 80% !important;
+    padding: 0 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  /* 4. SCALE DOWN TEXT SIZES & FORCE RIGHT MARGINS */
+  .hero-slider .hero-content h1 {
+    font-size: 20px !important;
+    line-height: 1.2 !important;
+    color: #2C1F14 !important;
+    margin: 0 0 8px auto !important;
+    white-space: normal !important;
+    word-wrap: break-word !important;
+  }
+  .hero-slider .hero-content p {
+    font-size: 11px !important;
+    line-height: 1.4 !important;
+    color: #6D4C2E !important;
+    margin: 0 0 15px auto !important;
+    white-space: normal !important;
+  }
+
+  /* 5. ADJUST BUTTON/ACTION CONTAINER */
+  .hero-slider .hero-content div {
+    display: flex !important;
+    justify-content: flex-end !important;
+    flex-wrap: wrap !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin-left: auto !important;
+  }
+}
+/* Tablet: 3 columns — matches GIVA layout */
+@media (min-width: 769px) {
+  .hero-slider { height: clamp(320px, 45vw, 520px) !important; }
+  .grid-2-col-mobile { grid-template-columns: repeat(3, 1fr) !important; align-items: start !important; gap: 16px !important; }
+  .product-grid { grid-template-columns: repeat(3, 1fr) !important; align-items: start !important; gap: 16px !important; }
+}
+/* Desktop: 4 columns */
+@media (min-width: 1200px) {
+  .grid-2-col-mobile { grid-template-columns: repeat(4, 1fr) !important; align-items: start !important; }
+  .product-grid { grid-template-columns: repeat(4, 1fr) !important; align-items: start !important; }
+}
